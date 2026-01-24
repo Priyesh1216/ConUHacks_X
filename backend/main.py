@@ -1,9 +1,47 @@
+import os
+from openai import OpenAI
 from fastapi import FastAPI
+import base64
 
 app = FastAPI(
     title="My API",
     description="API description")
 
+
 @app.get("/")
 def read_root():
     return {"message": "Hello World"}
+
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+image_path = input("Image path: ")
+
+with open(image_path, "rb") as image_file:
+    image_base64 = base64.b64encode(image_file.read()).decode('utf-8')
+
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Generate keywords that describe this item. Limit to physical keywords ONLY. Include: type, color, brand, material, features. Return ONLY comma-separated keywords."
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_base64}"
+                    }
+                }
+            ]
+        }
+    ],
+
+    temperature=0.1
+)
+
+keywords = response.choices[0].message.content
+print("\nKeywords:", keywords)
