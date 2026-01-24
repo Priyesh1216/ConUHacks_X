@@ -73,15 +73,35 @@ const AssistantDashboard = () => {
         }
     };
 
-    const runMatch = (inquiryId) => {
+    const runMatch = async (inquiryId) => {
         setMatchFound(null);
         setMatchRunning(inquiryId);
 
-        // Simulate AI Processing
-        setTimeout(() => {
+        try {
+            const response = await fetch(`http://localhost:8000/match/${inquiryId}`, {
+                method: 'POST'
+            });
+
+            if (response.ok) {
+                const matches = await response.json();
+                if (matches.length > 0) {
+                    // Start with the highest confidence match
+                    const bestMatch = matches[0];
+                    setMatchFound({
+                        inquiryId,
+                        inventoryId: bestMatch.id,
+                        confidence: bestMatch.confidence,
+                        matchItem: bestMatch
+                    });
+                } else {
+                    alert("No matching items found in inventory with high confidence.");
+                }
+            }
+        } catch (error) {
+            console.error("Match failed", error);
+        } finally {
             setMatchRunning(false);
-            setMatchFound({ inquiryId, inventoryId: 'INV-002' }); // Hardcoded match for demo
-        }, 2000);
+        }
     };
 
     return (
