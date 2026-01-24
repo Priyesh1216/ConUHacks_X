@@ -1,4 +1,6 @@
+import asyncio
 import os
+import base64
 from dotenv import load_dotenv
 from openai import OpenAI
 from fastapi import FastAPI
@@ -7,9 +9,11 @@ from routes.users import router as auth_router
 from database import database, test_connection
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
-import base64
+from datetime import datetime
+from pymongo import MongoClient
 
-load_dotenv() 
+load_dotenv()
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -17,11 +21,12 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
-app.include_router(auth_router) 
+app.include_router(auth_router)
 
 app = FastAPI(
     title="My API",
     description="API description")
+
 
 @app.get("/")
 def read_root():
@@ -79,3 +84,18 @@ similarity = cosine_similarity(
 print(f"\nSimilarity score: {similarity:.3f}")
 print("Keyword text:", keyword_text)
 print("Target text:", target_text)
+
+sync_client = MongoClient(os.getenv("MONGODB_URL"))
+sync_db = sync_client.lost_and_found
+
+document = {
+    "filename": os.path.basename(image_path),
+    "keywords": keywords,
+    "keyword_text": keyword_text,
+    "embedding": embeddings[0].tolist(),
+    "similarity_score": float(similarity),
+    "target_text": target_text,
+    "image_base64": image_base64
+}
+
+result = sync_db.images.insert_one(document)
