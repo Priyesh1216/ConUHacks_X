@@ -1,10 +1,15 @@
 import os
+from dotenv import load_dotenv
 from openai import OpenAI
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from routes.users import router as auth_router
 from database import database, test_connection
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
 import base64
+
+load_dotenv() 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -12,8 +17,11 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
-app.include_router(auth_router)
+app.include_router(auth_router) 
 
+app = FastAPI(
+    title="My API",
+    description="API description")
 
 @app.get("/")
 def read_root():
@@ -47,8 +55,27 @@ response = client.chat.completions.create(
         }
     ],
 
-    temperature=0.1
+    temperature=0.01
 )
 
 keywords = response.choices[0].message.content
-print("\nKeywords:", keywords)
+
+keyword_text = " ".join(k.strip() for k in keywords.split(","))
+
+target_text = "blue arduino circuit board for electronics projects"
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+embeddings = model.encode([
+    keyword_text,
+    target_text
+])
+
+similarity = cosine_similarity(
+    [embeddings[0]],
+    [embeddings[1]]
+)[0][0]
+
+print(f"\nSimilarity score: {similarity:.3f}")
+print("Keyword text:", keyword_text)
+print("Target text:", target_text)
