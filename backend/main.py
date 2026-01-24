@@ -8,6 +8,7 @@ from routes.items import router as items_router
 
 load_dotenv() 
 
+# FastAPI setup
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup: Test DB connection
