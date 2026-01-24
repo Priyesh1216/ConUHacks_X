@@ -4,20 +4,50 @@ import { useAuth } from '../context/AuthContext';
 import { Shield, Lock, AlertCircle, User } from 'lucide-react';
 
 const Login = () => {
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [isRegistering, setIsRegistering] = useState(false);
     const { login } = useAuth();
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
+        setLoading(true);
 
-        if (login(username, password)) {
-            navigate('/assistant');
-        } else {
-            setError('Invalid credentials');
+        const endpoint = isRegistering ? 'http://localhost:8000/auth/register' : 'http://localhost:8000/auth/login';
+
+        try {
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, role: 'user' }), // Role ignored on login
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || 'Authentication failed');
+            }
+
+            if (isRegistering) {
+                // Auto login after register or ask user to login
+                setError('');
+                setIsRegistering(false); // Switch to login view
+                alert("Account created! Please sign in.");
+            } else {
+                // Login Success
+                localStorage.setItem('token', data.access_token);
+                // We might need to update auth context here if using useAuth
+                // For now, simple redirect
+                navigate('/assistant');
+            }
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -28,26 +58,26 @@ const Login = () => {
                     <div className="mx-auto h-16 w-16 bg-[#0a6ed1] rounded flex items-center justify-center shadow-lg mb-6">
                         <Lock className="h-8 w-8 text-white" />
                     </div>
-                    <h2 className="text-2xl font-bold text-[#162645] tracking-tight">Staff Access</h2>
+                    <h2 className="text-2xl font-bold text-[#162645] tracking-tight">{isRegistering ? 'Create Account' : 'Staff Access'}</h2>
                     <p className="mt-2 text-sm text-[#5e6977]">
-                        Secure Vault & Assistant Dashboard
+                        {isRegistering ? 'Join the secure vault team' : 'Secure Vault & Assistant Dashboard'}
                     </p>
                 </div>
                 <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
                     <div className="space-y-4">
                         <div>
-                            <label className="label">Username</label>
+                            <label className="label">Email Address</label>
                             <div className="relative group flex items-center">
                                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
                                     <User className="h-5 w-5 text-gray-400 group-focus-within:text-[#0a6ed1] transition-colors" />
                                 </div>
                                 <input
-                                    type="text"
+                                    type="email"
                                     required
                                     className="input-field pl-12 h-12"
-                                    placeholder="Enter your username"
-                                    value={username}
-                                    onChange={(e) => setUsername(e.target.value)}
+                                    placeholder="Enter your email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
                                 />
                             </div>
                         </div>
@@ -78,10 +108,21 @@ const Login = () => {
 
                     <button
                         type="submit"
-                        className="btn btn-primary w-full py-3 text-base shadow-sm"
+                        disabled={loading}
+                        className="btn btn-primary w-full py-3 text-base shadow-sm disabled:opacity-50"
                     >
-                        Sign in to Vault
+                        {loading ? 'Processing...' : (isRegistering ? 'Create Account' : 'Sign in to Vault')}
                     </button>
+
+                    <div className="text-center mt-4">
+                        <button
+                            type="button"
+                            onClick={() => setIsRegistering(!isRegistering)}
+                            className="text-sm font-medium text-[#0a6ed1] hover:text-[#0050a0] transition-colors"
+                        >
+                            {isRegistering ? 'Already have an account? Sign in' : 'Need an account? Create one'}
+                        </button>
+                    </div>
 
                     <p className="text-center text-xs text-gray-400 mt-4">
                         Session is encrypted and logged for audit purposes.

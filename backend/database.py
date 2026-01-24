@@ -8,7 +8,8 @@ load_dotenv()
 uri = os.getenv("MONGODB_URL")
 DATABASE_NAME = os.getenv("DATABASE_NAME", "database_name")
 
-client = AsyncIOMotorClient(uri, server_api=ServerApi('1'))
+# import certifi # Commenting out as we are trying a different approach
+client = AsyncIOMotorClient(uri, server_api=ServerApi('1'), tlsAllowInvalidCertificates=True)
 database = client[DATABASE_NAME]
 
 users_collection = database["users"]

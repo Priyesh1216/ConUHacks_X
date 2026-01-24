@@ -5,19 +5,66 @@ const UserPortal = () => {
     const [submitted, setSubmitted] = useState(false);
     const [file, setFile] = useState(null);
     const [activeTab, setActiveTab] = useState('submit');
+    const [myInquiries, setMyInquiries] = useState([]);
+    const [loading, setLoading] = useState(false);
 
-    // Mock My Inquiries Data
-    const myInquiries = [
-        { id: 'ticket-123', item: 'Black Backpack', date: '2026-01-20', status: 'Under Review' },
-        { id: 'ticket-124', item: 'AirPods Pro', date: '2026-01-15', status: 'Resolved' },
-    ];
+    // Fetch Inquiries
+    React.useEffect(() => {
+        if (activeTab === 'history') {
+            fetchInquiries();
+        }
+    }, [activeTab]);
 
-    const handleSubmit = (e) => {
+    const fetchInquiries = async () => {
+        try {
+            const response = await fetch('http://localhost:8000/inquiries');
+            if (response.ok) {
+                const data = await response.json();
+                // Map API fields to UI fields
+                const formatted = data.map(item => ({
+                    id: item.id,
+                    item: item.item_name,
+                    date: item.date_lost || item.created_at.split('T')[0],
+                    status: item.status
+                }));
+                setMyInquiries(formatted);
+            }
+        } catch (error) {
+            console.error("Failed to fetch inquiries", error);
+        }
+    };
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Simulate secure transmission
-        setTimeout(() => {
-            setSubmitted(true);
-        }, 1500);
+        setLoading(true);
+
+        const formData = {
+            item_name: e.target.item_name.value,
+            description: e.target.description.value,
+            date_lost: e.target.date_lost.value,
+            location: e.target.location.value,
+            status: "Pending"
+        };
+
+        try {
+            const response = await fetch('http://localhost:8000/inquiries', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+                setSubmitted(true);
+                // Refresh list
+                fetchInquiries();
+            }
+        } catch (error) {
+            console.error("Submission failed", error);
+        } finally {
+            setLoading(false);
+        }
     };
 
     const handleFileChange = (e) => {
@@ -91,6 +138,7 @@ const UserPortal = () => {
                             <div>
                                 <label className="label">Item Name</label>
                                 <input
+                                    name="item_name"
                                     type="text"
                                     placeholder="e.g. Blue Leather Wallet"
                                     className="input-field"
@@ -101,6 +149,7 @@ const UserPortal = () => {
                             <div>
                                 <label className="label">Description & Distinctive Marks</label>
                                 <textarea
+                                    name="description"
                                     rows="5"
                                     placeholder="e.g. Has a small scratch on the corner..."
                                     className="input-field resize-none leading-relaxed"
@@ -111,11 +160,11 @@ const UserPortal = () => {
                             <div className="grid grid-cols-2 gap-8">
                                 <div>
                                     <label className="label">Date Lost</label>
-                                    <input type="date" className="input-field" />
+                                    <input name="date_lost" type="date" className="input-field" />
                                 </div>
                                 <div>
                                     <label className="label">Location</label>
-                                    <input type="text" placeholder="e.g. Hall Building" className="input-field" />
+                                    <input name="location" type="text" placeholder="e.g. Hall Building" className="input-field" />
                                 </div>
                             </div>
 
