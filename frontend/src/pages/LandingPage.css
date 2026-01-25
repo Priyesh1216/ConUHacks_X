@@ -132,3 +132,22 @@
   /* Lighter text for contrast on blue, or keep dark if outside? */
   color: rgba(255, 255, 255, 0.6);
 }
+
+.back-button {
+    margin-right: 0.5rem;
+    border-radius: 4.5px;
+    transition: background-color 0.2s;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    padding-right: 4px;
+    padding-left: 4px;
+}
+
+.back-button:hover {
+    background-color: #c5c7cb;
+    cursor: pointer;
+}
+
+.arrow-icon {
+    color: #32363a;
+}
