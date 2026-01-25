@@ -2,6 +2,7 @@ from fastapi import APIRouter, UploadFile, File, HTTPException
 from fastapi.responses import StreamingResponse
 from bson import ObjectId
 from database.gridfs import gridfs_bucket
+from services.image_keywords import generate_image_keywords
 import io
 
 router = APIRouter(prefix="/images", tags=["Images"])
@@ -20,13 +21,15 @@ async def upload_image(file: UploadFile = File(...)):
         file_content = await file.read()
 
         # Upload to GridFS
+        keywords = await generate_image_keywords(file_content)
         file_id = await gridfs_bucket.upload_from_stream(
             file.filename,
             io.BytesIO(file_content),
             metadata={
                 "content_type": file.content_type,
                 "filename": file.filename,
-                "size": len(file_content)
+                "size": len(file_content),
+                "keywords": keywords,
             }
         )
 
@@ -34,7 +37,8 @@ async def upload_image(file: UploadFile = File(...)):
             "image_id": str(file_id),
             "filename": file.filename,
             "content_type": file.content_type,
-            "size": len(file_content)
+            "size": len(file_content),
+            "keywords": keywords,
         }
 
     except Exception as e:
