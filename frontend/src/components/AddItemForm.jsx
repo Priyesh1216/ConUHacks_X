@@ -55,12 +55,24 @@ const AddItemForm = ({ onSubmit, onCancel }) => {
 
             <div>
                 <label className="label">Upload Photo</label>
-                <div className="border-2 border-dashed border-gray-300 bg-[#f9fafb] hover:bg-gray-50 rounded-lg p-8 text-center relative cursor-pointer group">
-                    <div className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:border-[#0a6ed1]">
-                        <Upload size={20} className="text-gray-400 group-hover:text-[#0a6ed1]" />
-                    </div>
-                    <p className="text-sm text-gray-600 font-medium">Click to upload image</p>
-                </div>
+
+                {/* Hidden file input */}
+                <input
+                    id="photo-upload"
+                    name="photo"
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                />
+
+                {/* Clickable button-style container */}
+                <button
+                    type="button"
+                    onClick={() => document.getElementById("photo-upload").click()}
+                    className="w-full border-2 border-dashed border-gray-300 bg-[#f9fafb] hover:bg-gray-50 rounded-lg p-8 text-center group"
+                >
+
+                </button>
             </div>
 
             <div className="flex justify-end gap-4 pt-4 border-t border-gray-100">
