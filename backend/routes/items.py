@@ -7,6 +7,7 @@ from bson import ObjectId
 from bson import ObjectId
 from database.gridfs import gridfs_bucket
 from services.image_keywords import generate_image_keywords
+from services.ai_matching import find_best_matches
 
 router = APIRouter()
 
@@ -131,17 +132,6 @@ async def match_item(
     sort_by: Optional[str] = Query(
         "combined", description="Sort method: 'keywords', 'semantic', or 'combined'")
 ):
-    """
-    Match inquiry against inventory
-
-    Args:
-        inquiry_id: ID of the inquiry to match
-        sort_by: Sorting method
-            - 'keywords': Sort primarily by keyword likelihood
-            - 'semantic': Sort by semantic similarity
-            - 'combined': Balanced combination (default)
-    """
-    # 1. Get Inquiry
     if not ObjectId.is_valid(inquiry_id):
         raise HTTPException(status_code=400, detail="Invalid Inquiry ID")
 
@@ -151,28 +141,20 @@ async def match_item(
 
     query_text = f"{inquiry.get('item_name')} {inquiry.get('description', '')}"
 
-    # 2. Get All Inventory
     inventory_items = []
     candidates_text = []
     candidates_keywords = []
 
     async for item in inventory_collection.find():
         inventory_items.append(item_helper(item))
-
-        # Create rich description for matching
         keywords = " ".join(item.get("image_keywords") or [])
         text = f"{item.get('item_name')} {item.get('description', '')} {keywords}"
-
         candidates_text.append(text)
-
-        # Get stored keywords or empty list
-        keywords = item.get('image_keywords', [])
-        candidates_keywords.append(keywords)
+        candidates_keywords.append(item.get("image_keywords", []))
 
     if not candidates_text:
-        return {"matches": []}
+        return []
 
-    # 3. Run Matching based on sort method
     if sort_by == "keywords":
         results = find_matches_by_keywords(
             query_text,
@@ -180,14 +162,13 @@ async def match_item(
             candidate_keywords=candidates_keywords
         )
     elif sort_by == "semantic":
-        from services.ai_matching import find_best_matches
         results = find_best_matches(
             query_text,
             candidates_text,
             candidate_keywords=candidates_keywords,
-            keyword_weight=0.1  # Low weight on keywords
+            keyword_weight=0.1
         )
-    else:  # combined (default)
+    else:
         results = find_best_matches(
             query_text,
             candidates_text,
@@ -195,21 +176,23 @@ async def match_item(
             keyword_weight=0.3
         )
 
-    # 4. Format Response
     matched_items = []
+
     for res in results:
         idx = res["index"]
         score = res["score"]
 
-        if score > 0.3:  # Lower threshold to show more results
-            item = inventory_items[idx]
-            item["confidence"] = int(score * 100)
-            item["keyword_score"] = int(res.get("keyword_score", 0) * 100)
-            item["semantic_score"] = int(res.get("semantic_score", 0) * 100)
-            item["matched_keywords"] = res.get("matched_keywords", [])
-            matched_items.append(item)
+        item = inventory_items[idx]
+
+        item["confidence"] = res["score"]
+        item["semantic_score"] = res.get("semantic_score")
+        item["keyword_score"] = res.get("keyword_score")
+        item["matched_keywords"] = res.get("matched_keywords", [])
+
+        matched_items.append(item)
 
     return matched_items
+
 
 
 @router.post("/inventory/{item_id}/extract-keywords")
