@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import List, Optional
 from datetime import datetime, date
 
 class Inquiry(BaseModel):
@@ -10,6 +10,7 @@ class Inquiry(BaseModel):
     status: str = "Pending" # Pending, Under Review, Resolved, No Match
     photo_url: Optional[str] = None
     created_at: datetime = Field(default_factory=datetime.now)
+    image_keywords: Optional[List[str]] = []
 
     class Config:
         json_schema_extra = {

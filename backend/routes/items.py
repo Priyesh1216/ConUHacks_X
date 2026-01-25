@@ -35,6 +35,10 @@ async def create_inquiry(inquiry: Inquiry):
     created_inquiry = await inquiries_collection.find_one({"_id": new_inquiry.inserted_id})
     return created_inquiry
 
+@router.options("/inquiries")  
+async def options_inquiries():
+    return {}
+
 @router.get("/inquiries", response_description="List all inquiries")
 async def list_inquiries():
     inquiries = []

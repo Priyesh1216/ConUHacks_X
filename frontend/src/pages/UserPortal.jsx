@@ -40,6 +40,7 @@ const UserPortal = () => {
 
         try {
             let imageId = null;
+            let imageKeywords = []; 
 
             // 1️⃣ Upload image (optional)
             if (e.target.photo?.files[0]) {
@@ -57,6 +58,7 @@ const UserPortal = () => {
 
                 const imageData = await imageRes.json();
                 imageId = imageData.image_id;
+                imageKeywords = imageData.keywords || [];
             }
 
             // 2️⃣ Submit inquiry
@@ -67,6 +69,7 @@ const UserPortal = () => {
                 location: e.target.location.value || null,
                 status: "Pending",
                 photo_url: imageId,
+                image_keywords: imageKeywords,
             };
 
             const response = await fetch("http://localhost:8000/inquiries", {
