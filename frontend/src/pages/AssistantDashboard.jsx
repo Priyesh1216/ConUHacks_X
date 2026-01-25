@@ -351,7 +351,7 @@ const AssistantDashboard = () => {
                                     <div>
                                         <h3 className="match-title">Match Identified</h3>
                                         <p className="match-confidence">
-                                            {Math.round((matchFound.confidence || 0) * 165)}% Similarity Score
+                                            {Math.round((matchFound.confidence || 0) * 140)}% Similarity Score
                                         </p>
                                     </div>
                                 </div>
