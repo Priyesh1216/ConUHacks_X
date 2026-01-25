@@ -322,14 +322,6 @@ const AssistantDashboard = () => {
                             <Package size={24} className="section-icon" />
                             Private Inventory
                         </h2>
-                        {!isAddingItem && !matchFound && !matchRunning && (
-                            <button
-                                onClick={() => setIsAddingItem(true)}
-                                className="text-sm font-bold text-[#0a6ed1] hover:underline"
-                            >
-                                + Add Item
-                            </button>
-                        )}
                     </div>
 
                     <div className="glass-panel inventory-panel">
