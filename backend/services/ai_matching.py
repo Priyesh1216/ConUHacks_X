@@ -7,7 +7,7 @@ def find_best_matches(
     query_text: str,
     candidate_texts: list[str],
     candidate_keywords: list[list[str]] | None = None,
-    keyword_weight: float = 0.3,
+    keyword_weight: float = 0.0000001,
     top_k: int = 10,
 ):
     """
