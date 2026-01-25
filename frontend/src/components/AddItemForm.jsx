@@ -78,7 +78,7 @@ const AddItemForm = ({ onSubmit, onCancel }) => {
                     className="btn btn-primary shadow-lg"
                 >
                     <CloudLightning size={18} />
-                    Safe Item to Inventory
+                    Save Item to Inventory
                 </button>
             </div>
         </form>
