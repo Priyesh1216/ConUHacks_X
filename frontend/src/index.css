@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   /* SAP / Enterprise Blue Palette */
   --bg-page: #162645;

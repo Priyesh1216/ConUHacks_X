@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap");
+
+.sap-app {
+  font-family: "Roboto", sans-serif;
+  background-color: #f7f7f7;
+  min-height: 100vh;
+  color: #32363a;
+}
+
+/* Header */
+.sap-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d9d9d9;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sap-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sap-header h1 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.sap-header span {
+  font-size: 13px;
+  color: #6a6d70;
+}
+
+.sap-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.sap-user-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sap-logout-btn {
+  background: none;
+  border: 1px solid #d9d9d9;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #32363a;
+  transition: background-color 0.2s;
+}
+
+.sap-logout-btn:hover {
+  background-color: #f0f0f0;
+}
+
+/* Content */
+.sap-container {
+  padding: 32px;
+  max-width: 700px;
+  margin: 40px auto;
+  /* Center horizontally with some top/bottom space */
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.sap-welcome h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.sap-welcome p {
+  margin: 0;
+  color: #6a6d70;
+}
+
+/* Tiles */
+.sap-tile-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.sap-tile {
+  background-color: #f7f7f7;
+  border-radius: 4px;
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sap-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sap-tile-icon {
+  font-size: 28px;
+  color: #0a6ed1;
+  margin-bottom: 12px;
+}
+
+.sap-tile-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.sap-tile-desc {
+  font-size: 13px;
+  color: #6a6d70;
+}
+
+/* Footer */
+.sap-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12px;
+  color: #6a6d70;
+}

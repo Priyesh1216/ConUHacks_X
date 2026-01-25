@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Package, Inbox, Check, X, Upload, Search, CloudLightning } from 'lucide-react';
+import AddItemForm from '../components/AddItemForm';
 
 const AssistantDashboard = () => {
     const [matchRunning, setMatchRunning] = useState(false);
@@ -126,79 +127,10 @@ const AssistantDashboard = () => {
 
                         {/* Modal Body - Scrollable */}
                         <div className="p-8 overflow-y-auto flex-1 bg-white">
-                            <form className="space-y-8" onSubmit={handleAddItem} id="add-item-form">
-                                <div>
-                                    <label className="label">Item Name</label>
-                                    <input
-                                        name="item_name"
-                                        type="text"
-                                        placeholder="e.g. Red Scarf"
-                                        className="input-field"
-                                        autoFocus
-                                        required
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="label">Description & Distinctive Marks</label>
-                                    <textarea
-                                        name="description"
-                                        rows="4"
-                                        placeholder="Detailed description of the item..."
-                                        className="input-field resize-none leading-relaxed"
-                                    ></textarea>
-                                </div>
-
-                                <div className="grid grid-cols-2 gap-8">
-                                    <div>
-                                        <label className="label">Date Found</label>
-                                        <input name="date_found" type="date" className="input-field" />
-                                    </div>
-                                    <div>
-                                        <label className="label">Location Found</label>
-                                        <input name="location_found" type="text" placeholder="e.g. Library 3rd Floor" className="input-field" />
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-2 gap-8">
-                                    <div>
-                                        <label className="label">Storage Bin Location</label>
-                                        <input name="storage_bin" type="text" placeholder="e.g. Bin A12" className="input-field border-l-4 border-l-[#f0ab00]" />
-                                    </div>
-                                    <div>
-                                        <label className="label">Finder Name (Optional)</label>
-                                        <input name="finder_name" type="text" placeholder="Staff Name" className="input-field" />
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label className="label">Upload Photo</label>
-                                    <div className="border-2 border-dashed border-gray-300 bg-[#f9fafb] hover:bg-gray-50 rounded-lg p-8 text-center relative cursor-pointer group">
-                                        <div className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:border-[#0a6ed1]">
-                                            <Upload size={20} className="text-gray-400 group-hover:text-[#0a6ed1]" />
-                                        </div>
-                                        <p className="text-sm text-gray-600 font-medium">Click to upload image</p>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-
-                        {/* Modal Footer */}
-                        <div className="p-6 bg-gray-50 border-t border-gray-200 flex justify-end gap-4">
-                            <button
-                                onClick={() => setIsModalOpen(false)}
-                                className="btn btn-ghost text-gray-600 hover:text-[#162645] hover:bg-gray-200 border-transparent"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                type="submit"
-                                form="add-item-form"
-                                className="btn btn-primary shadow-lg"
-                            >
-                                <CloudLightning size={18} />
-                                Safe Item to Inventory
-                            </button>
+                            <AddItemForm
+                                onSubmit={handleAddItem}
+                                onCancel={() => setIsModalOpen(false)}
+                            />
                         </div>
                     </div>
                 </div>

@@ -4,11 +4,10 @@ import { useAuth } from '../context/AuthContext';
 import { Shield, Lock, AlertCircle, User } from 'lucide-react';
 
 const Login = () => {
-    const [email, setEmail] = useState('');
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    const [isRegistering, setIsRegistering] = useState(false);
     const { login } = useAuth();
     const navigate = useNavigate();
 
@@ -17,81 +16,65 @@ const Login = () => {
         setError('');
         setLoading(true);
 
-        const endpoint = isRegistering ? 'http://localhost:8000/auth/register' : 'http://localhost:8000/auth/login';
-
-        try {
-            const response = await fetch(endpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password, role: 'user' }), // Role ignored on login
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.detail || 'Authentication failed');
-            }
-
-            if (isRegistering) {
-                // Auto login after register or ask user to login
-                setError('');
-                setIsRegistering(false); // Switch to login view
-                alert("Account created! Please sign in.");
-            } else {
-                // Login Success
-                localStorage.setItem('token', data.access_token);
-                // We might need to update auth context here if using useAuth
-                // For now, simple redirect
-                navigate('/assistant');
-            }
-        } catch (err) {
-            setError(err.message);
-        } finally {
+        // Simulate network delay for effect
+        setTimeout(() => {
+            const success = login(username, password);
             setLoading(false);
-        }
+            if (success) {
+                navigate('/');
+            } else {
+                setError('Invalid username or password');
+            }
+        }, 500);
+    };
+
+    // The "Create User" button should "NOT do anything" as per request.
+    const handleCreateUser = () => {
+        console.log("Create user clicked - disabled.");
     };
 
     return (
         <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#f0f4f8]">
-            <div className="max-w-md w-full space-y-8 glass-panel p-10 bg-white border border-gray-200 shadow-md">
-                <div className="text-center">
-                    <div className="mx-auto h-16 w-16 bg-[#0a6ed1] rounded flex items-center justify-center shadow-lg mb-6">
-                        <Lock className="h-8 w-8 text-white" />
+            {/* Login Card Container - Inline style for guaranteed 60% width */}
+            <div
+                className="space-y-8 glass-panel p-10 bg-white border border-gray-200 shadow-xl rounded-lg"
+                style={{ width: '60%', margin: '0 auto' }}
+            >
+                <div className="flex flex-col items-center text-center">
+                    <div className="flex items-center gap-4 mb-2">
+                        <div className="text-left">
+                            <h2 className="text-2xl font-bold text-[#162645] tracking-tight">System Login</h2>
+                            <p className="text-sm text-[#5e6977]">Secure Access Portal</p>
+                        </div>
                     </div>
-                    <h2 className="text-2xl font-bold text-[#162645] tracking-tight">{isRegistering ? 'Create Account' : 'Staff Access'}</h2>
-                    <p className="mt-2 text-sm text-[#5e6977]">
-                        {isRegistering ? 'Join the secure vault team' : 'Secure Vault & Assistant Dashboard'}
-                    </p>
                 </div>
-                <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-                    <div className="space-y-4">
+                <form className="mt-8 space-y-6 flex flex-col items-center" onSubmit={handleSubmit}>
+                    <div className="space-y-4 w-[80%]">
                         <div>
-                            <label className="label">Email Address</label>
+                            <div className="flex items-center justify-center gap-2 mb-1">
+                                <label className="label mb-0">Username</label>
+                            </div>
                             <div className="relative group flex items-center">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
-                                    <User className="h-5 w-5 text-gray-400 group-focus-within:text-[#0a6ed1] transition-colors" />
-                                </div>
                                 <input
-                                    type="email"
+                                    type="text"
                                     required
-                                    className="input-field pl-12 h-12"
-                                    placeholder="Enter your email"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="input-field h-12 text-center"
+                                    placeholder="Enter username"
+                                    value={username}
+                                    onChange={(e) => setUsername(e.target.value)}
                                 />
                             </div>
                         </div>
                         <div>
-                            <label className="label">Password</label>
+                            <div className="flex items-center justify-center gap-2 mb-1">
+                                <label className="label mb-0">Password</label>
+                            </div>
                             <div className="relative group flex items-center">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
-                                    <Lock className="h-5 w-5 text-gray-400 group-focus-within:text-[#0a6ed1] transition-colors" />
-                                </div>
                                 <input
                                     type="password"
                                     required
-                                    className="input-field pl-12 h-12"
-                                    placeholder="Enter your password"
+                                    className="input-field h-12 text-center"
+                                    placeholder="Enter password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                 />
@@ -106,26 +89,27 @@ const Login = () => {
                         </div>
                     )}
 
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="btn btn-primary w-full py-3 text-base shadow-sm disabled:opacity-50"
-                    >
-                        {loading ? 'Processing...' : (isRegistering ? 'Create Account' : 'Sign in to Vault')}
-                    </button>
+                    <div className="flex gap-4 mt-6 w-[80%]">
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="btn btn-primary flex-1 py-3 text-base shadow-sm disabled:opacity-50"
+                        >
+                            {loading ? 'Verifying...' : 'Login'}
+                        </button>
 
-                    <div className="text-center mt-4">
                         <button
                             type="button"
-                            onClick={() => setIsRegistering(!isRegistering)}
-                            className="text-sm font-medium text-[#0a6ed1] hover:text-[#0050a0] transition-colors"
+                            onClick={handleCreateUser}
+                            className="btn flex-1 py-3 text-base shadow-sm bg-gray-100 text-gray-600 hover:bg-gray-200 border border-gray-300"
+                            title="Registration disabled by administrator"
                         >
-                            {isRegistering ? 'Already have an account? Sign in' : 'Need an account? Create one'}
+                            Create Account
                         </button>
                     </div>
 
                     <p className="text-center text-xs text-gray-400 mt-4">
-                        Session is encrypted and logged for audit purposes.
+                        Authorized personnel only.
                     </p>
                 </form>
             </div>
