@@ -109,15 +109,28 @@ const UserPortal = () => {
             <div className="flex justify-center mb-16 mt-8">
                 <div className="flex gap-8">
                     <button
+                        disabled={activeTab === 'submit'}
                         onClick={() => setActiveTab('submit')}
-                        className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border ${activeTab === 'submit' ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg' : 'bg-transparent text-white hover:bg-white/10 border-white/30'}`}
+                        className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border transition
+        ${activeTab === 'submit'
+                                ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg'
+                                : 'bg-transparent text-white border-white/30 hover:border-gray'
+                            }
+      `}
                     >
                         <Search size={18} strokeWidth={2.5} />
                         Submit Inquiry
                     </button>
+
                     <button
+                        disabled={activeTab === 'history'}
                         onClick={() => setActiveTab('history')}
-                        className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border ${activeTab === 'history' ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg' : 'bg-transparent text-white hover:bg-white/10 border-white/30'}`}
+                        className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border transition
+        ${activeTab === 'history'
+                                ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg'
+                                : 'bg-transparent text-white border-white/30 hover:bg-white/10'
+                            }
+                        `}
                     >
                         <CheckCircle size={18} strokeWidth={2.5} />
                         My Inquiries
