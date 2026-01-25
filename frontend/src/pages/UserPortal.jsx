@@ -248,33 +248,34 @@ const UserPortal = () => {
                 <div className="max-w-5xl mx-auto animate-fade-in">
                     <div className="space-y-4">
                         {myInquiries.map(ticket => (
-                            <div key={ticket.id} className="bg-white p-6 flex items-center justify-between group border border-gray-200 shadow-sm hover:border-[#0a6ed1] transition-all rounded-lg">
-                                <div className="flex gap-6 items-center">
-                                    <div className="w-12 h-12 bg-[#f0f4f8] rounded flex items-center justify-center text-gray-400">
-                                        <Search size={20} />
+                            <div key={ticket.id} className="inquiry-card">
+                                <div className="inquiry-main">
+                                    <div className="inquiry-icon">
+                                        <Search size={22} />
                                     </div>
-                                    <div>
-                                        <h3 className="text-lg font-bold text-[#162645] mb-0.5">{ticket.item}</h3>
-                                        <p className="text-sm text-gray-500">Submitted on {ticket.date}</p>
+                                    <div className="inquiry-info">
+                                        <h3 className="inquiry-item-name">{ticket.item}</h3>
+                                        <p className="inquiry-date">Submitted on {ticket.date}</p>
                                     </div>
                                 </div>
 
-                                <div className="flex flex-col items-end gap-2">
-                                    <span className={`px-3 py-1 rounded text-xs font-bold uppercase tracking-wide ${ticket.status === 'Resolved' ? 'bg-green-100 text-green-700' :
-                                        (ticket.status === 'Approved' || ticket.status === 'In Progress') ? 'bg-blue-100 text-blue-700' :
-                                            ticket.status === 'Under Review' ? 'bg-amber-100 text-amber-700' :
-                                                'bg-gray-100 text-gray-600'
+                                <div className="inquiry-status-wrapper">
+                                    <span className={`inquiry-badge ${ticket.status === 'Resolved' ? 'badge-resolved' :
+                                            (ticket.status === 'Approved' || ticket.status === 'In Progress') ? 'badge-active' :
+                                                ticket.status === 'Under Review' ? 'badge-review' :
+                                                    ticket.status === 'Rejected' ? 'badge-rejected' :
+                                                        'badge-default'
                                         }`}>
                                         {ticket.status}
                                     </span>
-                                    <span className="text-xs text-gray-400 font-mono tracking-wider">{ticket.id}</span>
+                                    <span className="inquiry-id">ID: {ticket.id.substring(ticket.id.length - 8)}</span>
                                 </div>
                             </div>
                         ))}
 
-                        <div className="text-center mt-12 p-8 border-2 border-dashed border-gray-200 rounded-lg bg-[#f9fafb]">
-                            <p className="text-gray-500 mb-1 font-medium text-sm">Don't see your inquiry?</p>
-                            <p className="text-xs text-gray-400">Resolved items are archived after 30 days.</p>
+                        <div className="inquiry-empty-state">
+                            <p className="empty-title">Don't see your inquiry?</p>
+                            <p className="empty-subtitle">Resolved items are archived after 30 days.</p>
                         </div>
                     </div>
                 </div>

@@ -157,7 +157,7 @@ const AssistantDashboard = () => {
     };
 
     const incomingInquiries = inquiries.filter(i => i.status === 'Pending' || i.status === 'Under Review');
-    const activeInquiries = inquiries.filter(i => i.status === 'Approved' || i.status === 'In Progress');
+    const activeInquiries = inquiries.filter(i => i.status === 'In Progress');
 
     return (
         <SharedLayout showBackButton={true} title="Assistant Dashboard" maxWidth="1400px">
@@ -172,16 +172,16 @@ const AssistantDashboard = () => {
                 {/* Inquiries Column */}
                 <div className="inquiries-column">
                     <div className="section-header">
-                        <div className="flex gap-4">
+                        <div className="dashboard-tabs">
                             <button
                                 onClick={() => setDashboardTab('incoming')}
-                                className={`text-sm font-bold pb-1 border-b-2 ${dashboardTab === 'incoming' ? 'text-[#0a6ed1] border-[#0a6ed1]' : 'text-gray-400 border-transparent'}`}
+                                className={`tab-button ${dashboardTab === 'incoming' ? 'active' : ''}`}
                             >
                                 Incoming ({incomingInquiries.length})
                             </button>
                             <button
                                 onClick={() => setDashboardTab('active')}
-                                className={`text-sm font-bold pb-1 border-b-2 ${dashboardTab === 'active' ? 'text-[#0a6ed1] border-[#0a6ed1]' : 'text-gray-400 border-transparent'}`}
+                                className={`tab-button ${dashboardTab === 'active' ? 'active' : ''}`}
                             >
                                 Active Cases ({activeInquiries.length})
                             </button>
@@ -223,16 +223,16 @@ const AssistantDashboard = () => {
                                         </span>
 
                                         {dashboardTab === 'incoming' ? (
-                                            <div className="flex gap-2">
+                                            <div className="action-buttons">
                                                 <button
-                                                    onClick={() => handleStatusUpdate(inq.id, 'Approved')}
-                                                    className="px-3 py-1.5 bg-green-100 text-green-700 rounded text-xs font-bold hover:bg-green-200"
+                                                    onClick={() => handleStatusUpdate(inq.id, 'In Progress')}
+                                                    className="btn-approve"
                                                 >
                                                     Approve
                                                 </button>
                                                 <button
                                                     onClick={() => handleStatusUpdate(inq.id, 'Rejected')}
-                                                    className="px-3 py-1.5 bg-red-100 text-red-700 rounded text-xs font-bold hover:bg-red-200"
+                                                    className="btn-reject"
                                                 >
                                                     Reject
                                                 </button>
