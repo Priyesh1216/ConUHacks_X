@@ -1,6 +1,7 @@
 from services.ai_matching import find_best_matches
 from fastapi import APIRouter, HTTPException, status, Query
 from models.items import Inquiry, InventoryItem
+from pydantic import BaseModel
 from database.db import database
 from typing import List, Optional
 from bson import ObjectId
@@ -81,6 +82,25 @@ async def list_inquiries():
     async for inquiry in inquiries_collection.find():
         inquiries.append(item_helper(inquiry))
     return inquiries
+
+
+class StatusUpdate(BaseModel):
+    status: str
+
+@router.put("/inquiries/{inquiry_id}/status", response_description="Update inquiry status")
+async def update_inquiry_status(inquiry_id: str, status_update: StatusUpdate):
+    if not ObjectId.is_valid(inquiry_id):
+        raise HTTPException(status_code=400, detail="Invalid Inquiry ID")
+
+    result = await inquiries_collection.update_one(
+        {"_id": ObjectId(inquiry_id)},
+        {"$set": {"status": status_update.status}}
+    )
+
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Inquiry not found")
+
+    return {"message": "Status updated successfully", "id": inquiry_id, "new_status": status_update.status}
 
 # --- INVENTORY ENDPOINTS ---
 

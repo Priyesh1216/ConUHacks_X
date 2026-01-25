@@ -41,7 +41,7 @@ const UserPortal = () => {
 
         try {
             let imageId = null;
-            let imageKeywords = []; 
+            let imageKeywords = [];
 
             // 1️⃣ Upload image (optional)
             if (e.target.photo?.files[0]) {
@@ -256,8 +256,9 @@ const UserPortal = () => {
 
                                 <div className="flex flex-col items-end gap-2">
                                     <span className={`px-3 py-1 rounded text-xs font-bold uppercase tracking-wide ${ticket.status === 'Resolved' ? 'bg-green-100 text-green-700' :
-                                        ticket.status === 'Under Review' ? 'bg-amber-100 text-amber-700' :
-                                            'bg-gray-100 text-gray-600'
+                                            (ticket.status === 'Approved' || ticket.status === 'In Progress') ? 'bg-blue-100 text-blue-700' :
+                                                ticket.status === 'Under Review' ? 'bg-amber-100 text-amber-700' :
+                                                    'bg-gray-100 text-gray-600'
                                         }`}>
                                         {ticket.status}
                                     </span>

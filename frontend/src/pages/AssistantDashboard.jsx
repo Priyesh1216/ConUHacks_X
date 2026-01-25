@@ -130,6 +130,35 @@ const AssistantDashboard = () => {
         }
     };
 
+    const [dashboardTab, setDashboardTab] = useState('incoming'); // 'incoming' | 'active'
+
+    const handleStatusUpdate = async (id, newStatus) => {
+        try {
+            const res = await fetch(`${API}/inquiries/${id}/status`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            });
+            if (res.ok) {
+                fetchDashboardData();
+            }
+        } catch (error) {
+            console.error("Failed to update status", error);
+        }
+    };
+
+    const confirmMatch = async (inquiryId, matchItem) => {
+        // 1. Update Inquiry to Resolved
+        await handleStatusUpdate(inquiryId, 'Resolved');
+        // 2. Ideally update Inventory Item to 'Matched' or 'Returned' as well
+        // For now just close the match view
+        setMatchFound(null);
+        alert(`Match Confirmed! Item ${matchItem.item_name} linked to inquiry.`);
+    };
+
+    const incomingInquiries = inquiries.filter(i => i.status === 'Pending' || i.status === 'Under Review');
+    const activeInquiries = inquiries.filter(i => i.status === 'Approved' || i.status === 'In Progress');
+
     return (
         <SharedLayout showBackButton={true} title="Assistant Dashboard" maxWidth="1400px">
             <div className="dashboard-header">
@@ -143,22 +172,29 @@ const AssistantDashboard = () => {
                 {/* Inquiries Column */}
                 <div className="inquiries-column">
                     <div className="section-header">
-                        <h2 className="section-title">
-                            <Inbox size={24} className="section-icon" />
-                            Inquiries
-                        </h2>
-                        <span className="active-inquiries-badge">
-                            {inquiries.length} Active
-                        </span>
+                        <div className="flex gap-4">
+                            <button
+                                onClick={() => setDashboardTab('incoming')}
+                                className={`text-sm font-bold pb-1 border-b-2 ${dashboardTab === 'incoming' ? 'text-[#0a6ed1] border-[#0a6ed1]' : 'text-gray-400 border-transparent'}`}
+                            >
+                                Incoming ({incomingInquiries.length})
+                            </button>
+                            <button
+                                onClick={() => setDashboardTab('active')}
+                                className={`text-sm font-bold pb-1 border-b-2 ${dashboardTab === 'active' ? 'text-[#0a6ed1] border-[#0a6ed1]' : 'text-gray-400 border-transparent'}`}
+                            >
+                                Active Cases ({activeInquiries.length})
+                            </button>
+                        </div>
                     </div>
 
-                    <div>
-                        {inquiries.length === 0 ? (
+                    <div className="space-y-4 mt-4">
+                        {(dashboardTab === 'incoming' ? incomingInquiries : activeInquiries).length === 0 ? (
                             <div className="empty-state empty-inquiries">
-                                No active inquiries.
+                                No {dashboardTab} inquiries.
                             </div>
                         ) : (
-                            inquiries.map((inq) => (
+                            (dashboardTab === 'incoming' ? incomingInquiries : activeInquiries).map((inq) => (
                                 <div key={inq.id} className="inquiry-card">
                                     <div className="inquiry-header">
                                         <Thumbnail photoUrl={inq.photo_url} alt={inq.item} />
@@ -185,13 +221,31 @@ const AssistantDashboard = () => {
                                         >
                                             {inq.status}
                                         </span>
-                                        <button
-                                            onClick={() => runMatch(inq.id)}
-                                            disabled={matchRunning || matchFound}
-                                            className="btn-run-match"
-                                        >
-                                            {matchRunning === inq.id ? 'Processing...' : 'Run Match'}
-                                        </button>
+
+                                        {dashboardTab === 'incoming' ? (
+                                            <div className="flex gap-2">
+                                                <button
+                                                    onClick={() => handleStatusUpdate(inq.id, 'Approved')}
+                                                    className="px-3 py-1.5 bg-green-100 text-green-700 rounded text-xs font-bold hover:bg-green-200"
+                                                >
+                                                    Approve
+                                                </button>
+                                                <button
+                                                    onClick={() => handleStatusUpdate(inq.id, 'Rejected')}
+                                                    className="px-3 py-1.5 bg-red-100 text-red-700 rounded text-xs font-bold hover:bg-red-200"
+                                                >
+                                                    Reject
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <button
+                                                onClick={() => runMatch(inq.id)}
+                                                disabled={matchRunning || matchFound}
+                                                className="btn-run-match"
+                                            >
+                                                {matchRunning === inq.id ? 'Processing...' : 'Run Match'}
+                                            </button>
+                                        )}
                                     </div>
                                 </div>
                             ))
@@ -261,8 +315,11 @@ const AssistantDashboard = () => {
                                 </div>
 
                                 <div className="match-actions">
-                                    <button className="btn-primary">
-                                        Notify User &amp; Init Claim
+                                    <button
+                                        onClick={() => confirmMatch(matchFound.inquiryId, matchFound.matchItem)}
+                                        className="btn-primary"
+                                    >
+                                        Confirm Match & Resolve
                                     </button>
                                     <button
                                         onClick={() => setMatchFound(null)}
