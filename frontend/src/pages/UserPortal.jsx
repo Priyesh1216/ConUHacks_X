@@ -137,35 +137,37 @@ const UserPortal = () => {
             </div>
 
             {/* Tabs - Enterprise Segmented Control */}
-            <div className="flex justify-center mb-16 mt-8">
-                <div className="flex gap-8">
-                    <button
-                        disabled={activeTab === 'submit'}
-                        onClick={() => setActiveTab('submit')}
-                        className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border transition
+            <div class="menu-button">
+                <div className="flex justify-center mb-16 mt-8">
+                    <div className="flex gap-8">
+                        <button
+                            disabled={activeTab === 'submit'}
+                            onClick={() => setActiveTab('submit')}
+                            className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border transition
         ${activeTab === 'submit'
-                                ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg'
-                                : 'bg-white text-[#5e6977] border-gray-300 hover:border-[#0a6ed1]'
-                            }
+                                    ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg'
+                                    : 'bg-white text-[#5e6977] border-gray-300 hover:border-[#0a6ed1]'
+                                }
       `}
-                    >
-                        <Search size={18} strokeWidth={2.5} />
-                        Submit Inquiry
-                    </button>
+                        >
+                            <Search size={18} strokeWidth={2.5} />
+                            Submit Inquiry
+                        </button>
 
-                    <button
-                        disabled={activeTab === 'history'}
-                        onClick={() => setActiveTab('history')}
-                        className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border transition
+                        <button
+                            disabled={activeTab === 'history'}
+                            onClick={() => setActiveTab('history')}
+                            className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border transition
         ${activeTab === 'history'
-                                ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg'
-                                : 'bg-white text-[#5e6977] border-gray-300 hover:border-[#0a6ed1]'
-                            }
+                                    ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg'
+                                    : 'bg-white text-[#5e6977] border-gray-300 hover:border-[#0a6ed1]'
+                                }
                         `}
-                    >
-                        <CheckCircle size={18} strokeWidth={2.5} />
-                        My Inquiries
-                    </button>
+                        >
+                            <CheckCircle size={18} strokeWidth={2.5} />
+                            My Inquiries
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -174,7 +176,7 @@ const UserPortal = () => {
                     {/* Form Section */}
                     <div className="md:col-span-7 bg-white p-10 border border-gray-200 shadow-sm rounded-lg">
                         <form onSubmit={handleSubmit} className="space-y-8">
-                            <div>
+                            <div class="menu-margin-item">
                                 <label className="label">Item Name</label>
                                 <input
                                     name="item_name"
@@ -185,7 +187,7 @@ const UserPortal = () => {
                                 />
                             </div>
 
-                            <div>
+                            <div class="menu-margin-item">
                                 <label className="label">Description & Distinctive Marks</label>
                                 <textarea
                                     name="description"
@@ -197,17 +199,17 @@ const UserPortal = () => {
                             </div>
 
                             <div className="grid grid-cols-2 gap-8">
-                                <div>
+                                <div class="menu-margin-item">
                                     <label className="label">Date Lost</label>
                                     <input name="date_lost" type="date" className="input-field" />
                                 </div>
-                                <div>
+                                <div class="menu-margin-item">
                                     <label className="label">Location</label>
                                     <input name="location" type="text" placeholder="e.g. Hall Building" className="input-field" />
                                 </div>
                             </div>
 
-                            <div>
+                            <div class="menu-margin-item">
                                 <label className="label">Upload Photo (Optional)</label>
                                 <div className="border-2 border-dashed border-gray-300 bg-[#f9fafb] hover:bg-gray-50 rounded-lg p-12 text-center relative cursor-pointer group">
                                     <input
@@ -236,11 +238,12 @@ const UserPortal = () => {
                                     )}
                                 </div>
                             </div>
-
-                            <button type="submit" className="btn btn-primary w-full text-lg py-4 mt-8 shadow-sm">
-                                <Search size={20} strokeWidth={3} />
-                                Start Secure Search
-                            </button>
+                            <div class="menu-button">
+                                <button type="submit" className="btn btn-primary w-full text-lg py-4 mt-8 shadow-sm">
+                                    <Search size={20} strokeWidth={3} />
+                                    Start Secure Search
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>

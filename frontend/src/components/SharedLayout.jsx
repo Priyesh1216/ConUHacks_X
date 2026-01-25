@@ -21,10 +21,10 @@ const SharedLayout = ({ children, title, showBackButton = false, maxWidth = '700
                     {showBackButton && (
                         <button
                             onClick={() => navigate('/')}
-                            className="p-1 hover:bg-gray-100 rounded-full mr-2"
+                            className="back-button"
                             title="Back to Home"
                         >
-                            <ArrowLeft size={20} className="text-[#32363a]" />
+                            <ArrowLeft size={20} className="arrow-icon" />
                         </button>
                     )}
                     <h1>SAP Lost and Found</h1>
@@ -48,7 +48,7 @@ const SharedLayout = ({ children, title, showBackButton = false, maxWidth = '700
 
             {/* Footer */}
             <footer className="sap-footer">
-                © 2026 Internal SAP-Style Tool
+                © 2026 SAP Lost and Found
             </footer>
 
         </div>

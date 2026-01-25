@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Package, Inbox, Check, X } from 'lucide-react';
 import SharedLayout from '../components/SharedLayout';
+import AddItemForm from '../components/AddItemForm';
 import "./AssistantDashboard.css";
 
 const API = 'http://localhost:8000';
@@ -58,6 +59,7 @@ const AssistantDashboard = () => {
     const [inquiries, setInquiries] = useState([]);
     const [inventory, setInventory] = useState([]);
     const [matchResults, setMatchResults] = useState([]);
+    const [isAddingItem, setIsAddingItem] = useState(false);
 
     React.useEffect(() => {
         fetchDashboardData();
@@ -149,6 +151,61 @@ const AssistantDashboard = () => {
             }
         } catch (error) {
             console.error("Failed to update status", error);
+        }
+    };
+
+    const handleAddItem = async (e) => {
+        e.preventDefault();
+
+        // 1. Upload Image First
+        let imageId = null;
+        let imageKeywords = [];
+
+        try {
+            if (e.target.photo?.files[0]) {
+                const imageForm = new FormData();
+                imageForm.append("file", e.target.photo.files[0]);
+
+                const imageRes = await fetch(`${API}/images/upload`, {
+                    method: 'POST',
+                    body: imageForm
+                });
+
+                if (imageRes.ok) {
+                    const imageData = await imageRes.json();
+                    imageId = imageData.image_id;
+                    imageKeywords = imageData.keywords || [];
+                }
+            }
+
+            // 2. Add to Inventory
+            const payload = {
+                item_name: e.target.item_name.value,
+                description: e.target.description.value,
+                date_found: e.target.date_found.value || null,
+                location_found: e.target.location_found.value || null,
+                finder_name: e.target.finder_name.value || null,
+                photo_url: imageId,
+                image_keywords: imageKeywords,
+                status: "Unmatched"
+            };
+
+            const response = await fetch(`${API}/inventory`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                fetchDashboardData();
+                setIsAddingItem(false);
+            } else {
+                alert("Failed to add item");
+            }
+
+        } catch (error) {
+            console.error("Error adding item:", error);
+            alert("Error adding item");
         }
     };
 
@@ -268,7 +325,15 @@ const AssistantDashboard = () => {
                     </div>
 
                     <div className="glass-panel inventory-panel">
-                        {matchRunning ? (
+                        {isAddingItem ? (
+                            <div className="p-4">
+                                <h3 className="text-lg font-bold mb-6 text-[#162645]">Register Found Item</h3>
+                                <AddItemForm
+                                    onSubmit={handleAddItem}
+                                    onCancel={() => setIsAddingItem(false)}
+                                />
+                            </div>
+                        ) : matchRunning ? (
                             <div className="loading-state">
                                 <div className="spinner">
                                     <div className="spinner-ring" />
