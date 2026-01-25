@@ -30,7 +30,7 @@ async def generate_image_keywords(image_bytes: bytes) -> list[str]:
                 ],
             }
         ],
-        temperature=0.01,
+        temperature=0.001,
     )
 
     raw = response.choices[0].message.content

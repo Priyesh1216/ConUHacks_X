@@ -48,7 +48,6 @@ def find_best_matches(
             "matched_keywords": matched_keywords
         })
 
-    # ✅ THIS IS THE CRITICAL LINE
     results.sort(key=lambda x: x["score"], reverse=True)
 
     return results[:top_k]
