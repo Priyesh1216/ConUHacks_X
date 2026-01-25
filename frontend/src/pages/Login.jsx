@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Shield, Lock, AlertCircle, User } from 'lucide-react';
+import SharedLayout from '../components/SharedLayout';
 
 const Login = () => {
     const [username, setUsername] = useState('');
@@ -34,22 +35,16 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#f0f4f8]">
-            {/* Login Card Container - Inline style for guaranteed 60% width */}
-            <div
-                className="space-y-8 glass-panel p-10 bg-white border border-gray-200 shadow-xl rounded-lg"
-                style={{ width: '60%', margin: '0 auto' }}
-            >
-                <div className="flex flex-col items-center text-center">
-                    <div className="flex items-center gap-4 mb-2">
-                        <div className="text-left">
-                            <h2 className="text-2xl font-bold text-[#162645] tracking-tight">System Login</h2>
-                            <p className="text-sm text-[#5e6977]">Secure Access Portal</p>
-                        </div>
-                    </div>
-                </div>
-                <form className="mt-8 space-y-6 flex flex-col items-center" onSubmit={handleSubmit}>
-                    <div className="space-y-4 w-[80%]">
+        <SharedLayout>
+            {/* Login Card Container - Centered by SharedLayout */}
+            <div className="sap-welcome text-center mb-12">
+                <h2>System Login</h2>
+                <p>Secure Access Portal</p>
+            </div>
+
+            <div className="bg-white p-10 border border-gray-200 shadow-xl rounded-lg">
+                <form className="space-y-6 flex flex-col items-center" onSubmit={handleSubmit}>
+                    <div className="space-y-4 w-full">
                         <div>
                             <div className="flex items-center justify-center gap-2 mb-1">
                                 <label className="label mb-0">Username</label>
@@ -83,13 +78,13 @@ const Login = () => {
                     </div>
 
                     {error && (
-                        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm flex items-center gap-2 font-medium">
+                        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm flex items-center gap-2 font-medium w-full justify-center">
                             <span className="w-1.5 h-1.5 rounded-full bg-red-600"></span>
                             {error}
                         </div>
                     )}
 
-                    <div className="flex gap-4 mt-6 w-[80%]">
+                    <div className="flex gap-4 mt-6 w-full">
                         <button
                             type="submit"
                             disabled={loading}
@@ -113,7 +108,7 @@ const Login = () => {
                     </p>
                 </form>
             </div>
-        </div>
+        </SharedLayout>
     );
 };
 

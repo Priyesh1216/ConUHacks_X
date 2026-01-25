@@ -2,7 +2,7 @@
 
 .sap-app {
   font-family: "Roboto", sans-serif;
-  background-color: #f7f7f7;
+  background-color: #003B72;
   min-height: 100vh;
   color: #32363a;
 }
@@ -16,6 +16,8 @@
   justify-content: space-between;
   align-items: center;
 }
+
+/* ... existing header styles ... */
 
 .sap-header-left {
   display: flex;
@@ -126,5 +128,7 @@
   text-align: center;
   padding: 16px;
   font-size: 12px;
-  color: #6a6d70;
+  color: #aeb6bf;
+  /* Lighter text for contrast on blue, or keep dark if outside? */
+  color: rgba(255, 255, 255, 0.6);
 }

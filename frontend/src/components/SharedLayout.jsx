@@ -27,12 +27,17 @@ const SharedLayout = ({ children, title, showBackButton = false, maxWidth = '700
                             <ArrowLeft size={20} className="text-[#32363a]" />
                         </button>
                     )}
-                    <h1>SAP Internal Tool</h1>
-                    <span>Hackathon Prototype</span>
+                    <h1>SAP Lost and Found</h1>
                 </div>
                 <div className="sap-header-right">
-                    <span className="sap-user-name">{user?.username} ({user?.role})</span>
-                    <button onClick={handleLogout} className="sap-logout-btn">Logout</button>
+                    {user ? (
+                        <>
+                            <span className="sap-user-name">{user.username} ({user.role})</span>
+                            <button onClick={handleLogout} className="sap-logout-btn">Logout</button>
+                        </>
+                    ) : (
+                        <span className="text-sm text-gray-500 italic">authorized access only</span>
+                    )}
                 </div>
             </header>
 
@@ -45,6 +50,7 @@ const SharedLayout = ({ children, title, showBackButton = false, maxWidth = '700
             <footer className="sap-footer">
                 © 2026 Internal SAP-Style Tool
             </footer>
+
         </div>
     );
 };

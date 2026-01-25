@@ -33,18 +33,6 @@ export default function LandingPage() {
             title: "Match Review",
             description: "Verify high-confidence matches.",
             roles: ['admin'] // Assuming review is privileged
-        },
-        {
-            icon: "👥",
-            title: "Assistants",
-            description: "Manage access and roles.",
-            roles: ['admin']
-        },
-        {
-            icon: "⚙️",
-            title: "Settings",
-            description: "System configuration and logs.",
-            roles: ['admin']
         }
     ];
 
