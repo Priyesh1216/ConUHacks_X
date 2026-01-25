@@ -57,6 +57,7 @@ const AssistantDashboard = () => {
     const [matchFound, setMatchFound] = useState(null);
     const [inquiries, setInquiries] = useState([]);
     const [inventory, setInventory] = useState([]);
+    const [matchResults, setMatchResults] = useState([]);
 
     React.useEffect(() => {
         fetchDashboardData();
@@ -102,26 +103,30 @@ const AssistantDashboard = () => {
 
     const runMatch = async (inquiryId) => {
         setMatchFound(null);
+        setMatchResults([]);        // clear previous results
         setMatchRunning(inquiryId);
 
         try {
-            const response = await fetch(`${API}/match/${inquiryId}`, { method: 'POST' });
+            const response = await fetch(`${API}/match/${inquiryId}`, {
+                method: 'POST',
+            });
 
-            if (response.ok) {
-                const matches = await response.json();
-                if (matches.length > 0) {
-                    const bestMatch = matches[0];
-                    setMatchFound({
-                        inquiryId,
-                        inventoryId: bestMatch.id,
-                        confidence: bestMatch.confidence,
-                        matchItem: bestMatch
-                    });
-                } else {
-                    alert('No matching items found in inventory with high confidence.');
-                }
-            } else {
+            if (!response.ok) {
                 console.error('Match failed:', await response.text());
+                return;
+            }
+
+            const matches = await response.json();
+
+            setMatchResults(matches);
+
+            if (matches.length > 0) {
+                setMatchFound({
+                    inquiryId,
+                    inventoryId: matches[0].id,
+                    confidence: matches[0].confidence,
+                    matchItem: matches[0],
+                });
             }
         } catch (error) {
             console.error('Match failed', error);
@@ -328,6 +333,34 @@ const AssistantDashboard = () => {
                                         Dismiss
                                     </button>
                                 </div>
+
+                                {matchResults.length > 1 && (
+                                    <div className="runner-ups">
+                                        <h4 className="runner-ups-title">Other Possible Matches</h4>
+
+                                        <div className="runner-ups-list">
+                                            {matchResults.slice(1, 4).map((item) => (
+                                                <div key={item.id} className="runner-up-card">
+                                                    <Thumbnail photoUrl={item.photo_url} alt={item.item_name} />
+
+                                                    <div className="runner-up-content">
+                                                        <p className="runner-up-name">
+                                                            {item.item_name}
+                                                        </p>
+                                                        <p className="runner-up-location">
+                                                            {item.location || '—'}
+                                                        </p>
+                                                    </div>
+
+                                                    <div className="runner-up-confidence">
+                                                        {(item.confidence * 100).toFixed(2)}%
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
                             </div>
                         ) : (
                             <div>
