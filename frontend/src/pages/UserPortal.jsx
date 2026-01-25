@@ -39,30 +39,57 @@ const UserPortal = () => {
         e.preventDefault();
         setLoading(true);
 
-        const formData = {
-            item_name: e.target.item_name.value,
-            description: e.target.description.value,
-            date_lost: e.target.date_lost.value,
-            location: e.target.location.value,
-            status: "Pending"
-        };
-
         try {
-            const response = await fetch('http://localhost:8000/inquiries', {
-                method: 'POST',
+            let imageId = null;
+
+            // 1️⃣ Upload image (optional)
+            if (e.target.photo?.files[0]) {
+                const imageForm = new FormData();
+                imageForm.append("file", e.target.photo.files[0]);
+
+                const imageRes = await fetch("http://localhost:8000/images/upload", {
+                    method: "POST",
+                    body: imageForm,
+                });
+
+                if (!imageRes.ok) {
+                    throw new Error("Image upload failed");
+                }
+
+                const imageData = await imageRes.json();
+                imageId = imageData.image_id;
+            }
+
+            // 2️⃣ Submit inquiry
+            const payload = {
+                item_name: e.target.item_name.value,
+                description: e.target.description.value,
+                date_lost: e.target.date_lost.value || null,
+                location: e.target.location.value || null,
+                status: "Pending",
+                photo_url: imageId,
+            };
+
+            const response = await fetch("http://localhost:8000/inquiries", {
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json',
+                    "Content-Type": "application/json",
                 },
-                body: JSON.stringify(formData),
+                body: JSON.stringify(payload),
             });
 
-            if (response.ok) {
-                setSubmitted(true);
-                // Refresh list
-                fetchInquiries();
+            if (!response.ok) {
+                const errText = await response.text();
+                throw new Error(errText);
             }
-        } catch (error) {
-            console.error("Submission failed", error);
+
+            // ✅ response is defined here
+            setSubmitted(true);
+            fetchInquiries();
+
+        } catch (err) {
+            console.error("Submission failed:", err);
+            alert("Submission failed. Check console for details.");
         } finally {
             setLoading(false);
         }
@@ -176,11 +203,14 @@ const UserPortal = () => {
                                 <label className="label">Upload Photo (Optional)</label>
                                 <div className="border-2 border-dashed border-gray-300 bg-[#f9fafb] hover:bg-gray-50 rounded-lg p-12 text-center relative cursor-pointer group">
                                     <input
+                                        name="photo"
                                         type="file"
                                         accept="image/*"
                                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                                         onChange={handleFileChange}
                                     />
+
+
 
                                     {file ? (
                                         <div className="relative">

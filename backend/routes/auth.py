@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status, Depends
 from models.user import UserCreate, UserLogin, User, Token, UserInDB
-from database import database
+from database.db import database
 from auth.security import get_password_hash, verify_password, create_access_token
 from datetime import timedelta, datetime
 

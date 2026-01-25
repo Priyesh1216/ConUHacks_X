@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from models.user import User
-from database import users_collection
+from database.db import users_collection
 from auth.auth import hash_password, verify_password
 from auth.jwt import create_access_token
 
