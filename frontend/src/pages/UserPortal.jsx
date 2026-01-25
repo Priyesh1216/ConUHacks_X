@@ -198,12 +198,12 @@ const UserPortal = () => {
                                 ></textarea>
                             </div>
 
-                            <div class="menu-margin-item" className="grid grid-cols-2 gap-8">
-                                <div>
+                            <div className="grid grid-cols-2 gap-8">
+                                <div class="menu-margin-item">
                                     <label className="label">Date Lost</label>
                                     <input name="date_lost" type="date" className="input-field" />
                                 </div>
-                                <div>
+                                <div class="menu-margin-item">
                                     <label className="label">Location</label>
                                     <input name="location" type="text" placeholder="e.g. Hall Building" className="input-field" />
                                 </div>
