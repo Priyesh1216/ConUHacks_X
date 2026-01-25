@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CloudLightning, CheckCircle } from 'lucide-react';
 import AddItemForm from '../components/AddItemForm';
+import SharedLayout from '../components/SharedLayout';
 
 const ReportFoundItem = () => {
     const [submitted, setSubmitted] = useState(false);
@@ -54,30 +55,16 @@ const ReportFoundItem = () => {
     }
 
     return (
-        <div className="max-w-4xl mx-auto py-20 px-8">
-            <div className="text-center mb-12">
-                <h1 className="text-4xl font-bold mb-4 text-white">
-                    Report a Found Item
-                </h1>
-                <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-                    Help us reunite lost items with their owners. Please provide as much detail as possible.
-                </p>
+        <SharedLayout showBackButton={true} title="Report Found Item">
+            <div className="sap-welcome mb-8">
+                <h2>Item Details</h2>
+                <p>Log a found item into the secure database.</p>
             </div>
 
-            <div className="glass-panel p-10 bg-white border border-gray-200 shadow-xl rounded-lg">
-                <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-100">
-                    <div>
-                        <h2 className="text-2xl font-bold text-[#162645]">Item Details</h2>
-                        <p className="text-sm text-gray-500">Log a found item into the secure database.</p>
-                    </div>
-                    <div className="w-12 h-12 bg-[#e5f0fa] rounded-full flex items-center justify-center text-[#0a6ed1]">
-                        <CloudLightning size={24} />
-                    </div>
-                </div>
-
+            <div className="bg-white p-8 rounded border border-gray-200 shadow-sm">
                 <AddItemForm onSubmit={handleAddItem} />
             </div>
-        </div>
+        </SharedLayout>
     );
 };
 

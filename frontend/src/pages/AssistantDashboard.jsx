@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Package, Inbox, Check, X, Upload, Search, CloudLightning } from 'lucide-react';
 import AddItemForm from '../components/AddItemForm';
+import SharedLayout from '../components/SharedLayout';
 
 const AssistantDashboard = () => {
     const [matchRunning, setMatchRunning] = useState(false);
@@ -106,11 +107,24 @@ const AssistantDashboard = () => {
     };
 
     return (
-        <div className="space-y-12 py-12 relative">
+        <SharedLayout showBackButton={true} title="Assistant Dashboard" maxWidth="1400px">
+            <div className="flex items-center justify-between border-b border-gray-200 pb-8 mb-12">
+                <div className="sap-welcome mb-0">
+                    <h2 className="mb-2">Assistant Dashboard</h2>
+                    <p>Manage lost item inquiries and private inventory.</p>
+                </div>
+                <div className="flex gap-4">
+                    <div className="glass-panel px-6 py-3 flex items-center gap-3 bg-white border border-gray-200 shadow-sm">
+                        <div className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.5)]"></div>
+                        <span className="text-sm font-bold text-green-600 uppercase tracking-wide">System Operational</span>
+                    </div>
+                </div>
+            </div>
+
             {/* Modal Overlay */}
             {isModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#162645]/80 backdrop-blur-sm">
-                    <div className="bg-white rounded-lg shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#162645]/50 backdrop-blur-sm">
+                    <div className="bg-white rounded-lg shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] border border-gray-200">
                         {/* Modal Header */}
                         <div className="bg-white px-8 py-6 flex items-center justify-between border-b border-gray-100">
                             <div>
@@ -136,37 +150,24 @@ const AssistantDashboard = () => {
                 </div>
             )}
 
-            <div className="flex items-center justify-between border-b border-white/10 pb-8">
-                <div>
-                    <h1 className="text-4xl font-bold text-white mb-2">Assistant Dashboard</h1>
-                    <p className="text-lg text-gray-300">Manage lost item inquiries and private inventory.</p>
-                </div>
-                <div className="flex gap-4">
-                    <div className="glass-panel px-6 py-3 flex items-center gap-3 bg-white/5 border border-white/10 shadow-sm backdrop-blur-sm">
-                        <div className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.5)]"></div>
-                        <span className="text-sm font-bold text-green-400 uppercase tracking-wide">System Operational</span>
-                    </div>
-                </div>
-            </div>
-
             <div className="grid lg:grid-cols-12 gap-12">
 
                 {/* Inquiries Column */}
                 <div className="lg:col-span-4 space-y-6">
                     <div className="flex items-center justify-between">
-                        <h2 className="text-2xl font-bold text-white flex items-center gap-3">
-                            <Inbox size={24} className="text-[#4db8ff]" />
+                        <h2 className="text-2xl font-bold text-[#162645] flex items-center gap-3">
+                            <Inbox size={24} className="text-[#0a6ed1]" />
                             Inquiries
                         </h2>
-                        <span className="bg-[#0f172a] text-[#4db8ff] border border-[#2c3e50] text-sm px-3 py-1 rounded-full font-bold">{inquiries.length} Active</span>
+                        <span className="bg-[#f0f4f8] text-[#0a6ed1] border border-[#d1d9e6] text-sm px-3 py-1 rounded-full font-bold">{inquiries.length} Active</span>
                     </div>
 
                     <div className="space-y-6">
                         {inquiries.length === 0 ? (
-                            <div className="p-6 text-gray-500 text-center text-sm border border-white/10 rounded">No active inquiries.</div>
+                            <div className="p-6 text-gray-500 text-center text-sm border border-gray-200 rounded bg-white">No active inquiries.</div>
                         ) : (
                             inquiries.map(inq => (
-                                <div key={inq.id} className="glass-panel p-6 bg-white hover:border-[#0a6ed1] border-l-4 border-l-transparent hover:border-l-[#0a6ed1] transition-none group">
+                                <div key={inq.id} className="glass-panel p-6 bg-white hover:border-[#0a6ed1] border-l-4 border-l-transparent hover:border-l-[#0a6ed1] transition-none group shadow-sm">
                                     <div className="flex justify-between items-start mb-3">
                                         <h3 className="font-bold text-lg text-[#162645]">{inq.item}</h3>
                                         <span className="text-xs text-[#5e6977] font-mono bg-gray-100 px-2 py-1 rounded">{inq.date}</span>
@@ -194,19 +195,19 @@ const AssistantDashboard = () => {
                 {/* Inventory Column */}
                 <div className="lg:col-span-8 space-y-6">
                     <div className="flex items-center justify-between">
-                        <h2 className="text-2xl font-bold text-white flex items-center gap-3">
-                            <Package size={24} className="text-[#4db8ff]" />
+                        <h2 className="text-2xl font-bold text-[#162645] flex items-center gap-3">
+                            <Package size={24} className="text-[#0a6ed1]" />
                             Private Inventory
                         </h2>
                         <button
                             onClick={() => setIsModalOpen(true)}
-                            className="btn btn-primary text-sm py-2 px-6 font-bold tracking-wide border-white/20 shadow-lg"
+                            className="btn btn-primary text-sm py-2 px-6 font-bold tracking-wide shadow-sm"
                         >
                             + Add New Item
                         </button>
                     </div>
 
-                    <div className="glass-panel p-8 min-h-[600px] flex flex-col bg-white">
+                    <div className="glass-panel p-8 min-h-[600px] flex flex-col bg-white shadow-sm">
                         {matchRunning ? (
                             <div className="h-full flex flex-col items-center justify-center text-center space-y-6 py-20">
                                 <div className="relative">
@@ -289,7 +290,7 @@ const AssistantDashboard = () => {
                     </div>
                 </div>
             </div>
-        </div>
+        </SharedLayout>
     );
 };
 

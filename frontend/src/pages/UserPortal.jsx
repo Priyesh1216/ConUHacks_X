@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Upload, CheckCircle, Search, Lock, Shield } from 'lucide-react';
+import SharedLayout from '../components/SharedLayout';
 
 const UserPortal = () => {
     const [submitted, setSubmitted] = useState(false);
@@ -93,16 +94,11 @@ const UserPortal = () => {
             </div>
         );
     }
-
     return (
-        <div className="max-w-7xl mx-auto py-20 px-8">
-            <div className="text-center mb-20">
-                <h1 className="text-5xl md:text-6xl font-bold mb-6 tracking-tight text-white">
-                    Recover your items, <span className="text-[#4db8ff]">privately.</span>
-                </h1>
-                <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                    Secure enterprise matching technology protects your lost property without exposing inventory details.
-                </p>
+        <SharedLayout showBackButton={true} title="Lost Item Search" maxWidth="1200px">
+            <div className="sap-welcome text-center mb-12">
+                <h2>Recover your items, <span className="text-[#0a6ed1]">privately.</span></h2>
+                <p>Secure enterprise matching technology protects your lost property without exposing inventory details.</p>
             </div>
 
             {/* Tabs - Enterprise Segmented Control */}
@@ -114,7 +110,7 @@ const UserPortal = () => {
                         className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border transition
         ${activeTab === 'submit'
                                 ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg'
-                                : 'bg-transparent text-white border-white/30 hover:border-gray'
+                                : 'bg-white text-[#5e6977] border-gray-300 hover:border-[#0a6ed1]'
                             }
       `}
                     >
@@ -128,7 +124,7 @@ const UserPortal = () => {
                         className={`btn px-8 py-3 rounded-md text-sm font-bold flex items-center gap-3 border transition
         ${activeTab === 'history'
                                 ? 'bg-[#0a6ed1] text-white border-[#0a6ed1] shadow-lg'
-                                : 'bg-transparent text-white border-white/30 hover:bg-white/10'
+                                : 'bg-white text-[#5e6977] border-gray-300 hover:border-[#0a6ed1]'
                             }
                         `}
                     >
@@ -141,12 +137,7 @@ const UserPortal = () => {
             {activeTab === 'submit' ? (
                 <div className="grid md:grid-cols-12 gap-20 items-start">
                     {/* Form Section */}
-                    <div className="md:col-span-7 glass-panel p-10 bg-white border border-gray-200 shadow-sm">
-                        <div className="flex items-center gap-3 mb-8 text-[#0a6ed1] bg-[#e5f0fa] p-3 rounded w-fit border border-[#bae6fd]">
-                            <Lock size={16} />
-                            <span className="text-xs font-bold uppercase tracking-wider">End-to-End Encrypted</span>
-                        </div>
-
+                    <div className="md:col-span-7 bg-white p-10 border border-gray-200 shadow-sm rounded-lg">
                         <form onSubmit={handleSubmit} className="space-y-8">
                             <div>
                                 <label className="label">Item Name</label>
@@ -214,39 +205,12 @@ const UserPortal = () => {
                             </button>
                         </form>
                     </div>
-
-                    {/* Visual Section */}
-                    <div className="md:col-span-5 space-y-8 md:mt-4">
-                        <div className="rounded-lg p-10 bg-white border border-gray-200 shadow-sm relative overflow-hidden">
-                            <h3 className="font-bold text-xl mb-6 text-[#162645] relative z-10">Process Overview</h3>
-                            <ul className="space-y-8 relative z-10">
-                                <li className="flex gap-4 items-start">
-                                    <div className="flex-shrink-0 w-8 h-8 bg-[#e5f0fa] rounded-full flex items-center justify-center text-sm font-bold text-[#0a6ed1]">1</div>
-                                    <p className="text-[#5e6977] text-sm leading-relaxed">You submit a private inquiry. Details remain encrypted.</p>
-                                </li>
-                                <li className="flex gap-4 items-start">
-                                    <div className="flex-shrink-0 w-8 h-8 bg-[#e5f0fa] rounded-full flex items-center justify-center text-sm font-bold text-[#0a6ed1]">2</div>
-                                    <p className="text-[#5e6977] text-sm leading-relaxed">System cross-references description vectors securely.</p>
-                                </li>
-                                <li className="flex gap-4 items-start">
-                                    <div className="flex-shrink-0 w-8 h-8 bg-[#e5f0fa] rounded-full flex items-center justify-center text-sm font-bold text-[#0a6ed1]">3</div>
-                                    <p className="text-[#5e6977] text-sm leading-relaxed">Match alerts are sent only when confidence &gt; 95%.</p>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div className="bg-[#162645] p-10 rounded-lg shadow-sm text-white">
-                            <p className="text-lg italic leading-relaxed font-light opacity-90">
-                                "Enterprise-grade security ensures lost items aren't exposed to public view, mitigating fraud."
-                            </p>
-                        </div>
-                    </div>
                 </div>
             ) : (
                 <div className="max-w-5xl mx-auto animate-fade-in">
                     <div className="space-y-4">
                         {myInquiries.map(ticket => (
-                            <div key={ticket.id} className="glass-panel p-6 flex items-center justify-between group bg-white border border-gray-200 shadow-sm hover:border-[#0a6ed1] transition-all">
+                            <div key={ticket.id} className="bg-white p-6 flex items-center justify-between group border border-gray-200 shadow-sm hover:border-[#0a6ed1] transition-all rounded-lg">
                                 <div className="flex gap-6 items-center">
                                     <div className="w-12 h-12 bg-[#f0f4f8] rounded flex items-center justify-center text-gray-400">
                                         <Search size={20} />
@@ -276,7 +240,7 @@ const UserPortal = () => {
                     </div>
                 </div>
             )}
-        </div>
+        </SharedLayout>
     );
 };
 
