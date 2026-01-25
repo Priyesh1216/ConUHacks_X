@@ -186,14 +186,14 @@ async def match_item(
             query_text,
             candidates_text,
             candidate_keywords=candidates_keywords,
-            keyword_weight=0.1
+            keyword_weight=0.0000001
         )
     else:
         results = find_best_matches(
             query_text,
             candidates_text,
             candidate_keywords=candidates_keywords,
-            keyword_weight=0.3
+            keyword_weight=0.0000001
         )
 
     matched_items = []
