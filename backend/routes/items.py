@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from models.items import Inquiry, InventoryItem
-from database import database
+from database.db import database
 from typing import List
 from bson import ObjectId
 
@@ -21,6 +21,7 @@ def item_helper(item) -> dict:
         "location": item.get("location") or item.get("location_found"),
         "status": item.get("status"),
         "storage_bin": item.get("storage_bin"),
+        "photo_url": item.get("photo_url"),
         "confidence": item.get("confidence_score", 0),
         "created_at": item.get("created_at")
     }
