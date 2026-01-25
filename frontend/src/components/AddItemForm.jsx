@@ -42,11 +42,7 @@ const AddItemForm = ({ onSubmit, onCancel }) => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-8">
-                <div>
-                    <label className="label">Storage Bin Location</label>
-                    <input name="storage_bin" type="text" placeholder="e.g. Bin A12" className="input-field border-l-4 border-l-[#f0ab00]" />
-                </div>
+            <div className="grid grid-cols-1 gap-8">
                 <div>
                     <label className="label">Finder Name (Optional)</label>
                     <input name="finder_name" type="text" placeholder="Staff Name" className="input-field" />
@@ -63,15 +59,45 @@ const AddItemForm = ({ onSubmit, onCancel }) => {
                     type="file"
                     accept="image/*"
                     className="hidden"
+                    onChange={(e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                document.getElementById('preview-image').src = e.target.result;
+                                document.getElementById('preview-container').classList.remove('hidden');
+                                document.getElementById('upload-placeholder').classList.add('hidden');
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    }}
                 />
 
                 {/* Clickable button-style container */}
                 <button
                     type="button"
                     onClick={() => document.getElementById("photo-upload").click()}
-                    className="w-full border-2 border-dashed border-gray-300 bg-[#f9fafb] hover:bg-gray-50 rounded-lg p-8 text-center group"
+                    className="w-full border-2 border-dashed border-gray-300 bg-[#f9fafb] hover:bg-gray-50 rounded-lg p-8 text-center group transition-colors"
                 >
+                    <div id="upload-placeholder" className="flex flex-col items-center">
+                        <div className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center mb-4 group-hover:border-[#0a6ed1] transition-colors shadow-sm">
+                            <Upload size={20} className="text-gray-400 group-hover:text-[#0a6ed1]" />
+                        </div>
+                        <p className="text-sm font-medium text-gray-700">Click to upload photo</p>
+                        <p className="text-xs text-gray-400 mt-1">JPG, PNG up to 5MB</p>
+                    </div>
 
+                    <div id="preview-container" className="hidden relative">
+                        <img
+                            id="preview-image"
+                            alt="Preview"
+                            className="h-32 w-auto max-w-full mx-auto rounded shadow-sm object-contain"
+                        />
+                        <div className="mt-4 flex items-center justify-center gap-2 text-green-600 text-sm font-bold">
+                            <Upload size={16} />
+                            Change Photo
+                        </div>
+                    </div>
                 </button>
             </div>
 
