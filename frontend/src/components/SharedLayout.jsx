@@ -48,7 +48,7 @@ const SharedLayout = ({ children, title, showBackButton = false, maxWidth = '700
 
             {/* Footer */}
             <footer className="sap-footer">
-                © 2026 Internal SAP-Style Tool
+                © 2026 SAP Lost and Found
             </footer>
 
         </div>
