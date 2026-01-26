@@ -105,33 +105,35 @@ const AssistantDashboard = () => {
 
     const runMatch = async (inquiryId) => {
         setMatchFound(null);
-        setMatchResults([]);        // clear previous results
+        setMatchResults([]);
         setMatchRunning(inquiryId);
 
         try {
-            const response = await fetch(`${API}/match/${inquiryId}`, {
-                method: 'POST',
-            });
+            const response = await fetch(`${API}/match/${inquiryId}`, { method: "POST" });
 
             if (!response.ok) {
-                console.error('Match failed:', await response.text());
+                console.error("Match failed:", await response.text());
                 return;
             }
 
             const matches = await response.json();
-
             setMatchResults(matches);
 
             if (matches.length > 0) {
+                const inquiry = inquiries.find((i) => i.id === inquiryId);
+
                 setMatchFound({
                     inquiryId,
+                    inquiryPhotoUrl: inquiry?.photo_url || null,
+                    inquiryItem: inquiry?.item || "—",
+                    inquiryDesc: inquiry?.desc || "—",
                     inventoryId: matches[0].id,
                     confidence: matches[0].confidence,
                     matchItem: matches[0],
                 });
             }
         } catch (error) {
-            console.error('Match failed', error);
+            console.error("Match failed", error);
         } finally {
             setMatchRunning(false);
         }
@@ -351,30 +353,48 @@ const AssistantDashboard = () => {
                                     <div>
                                         <h3 className="match-title">Match Identified</h3>
                                         <p className="match-confidence">
-                                            {Math.round((matchFound.confidence || 0) * 140)}% Similarity Score
+                                            {Math.min(Math.round((matchFound.confidence || 0) * 165), 100)}% Similarity Score
                                         </p>
                                     </div>
                                 </div>
 
                                 <div className="match-details">
                                     <div className="match-inquiry-section">
-                                        <p className="match-label">
-                                            Inquiry
-                                        </p>
+                                        <p className="match-label">Inquiry</p>
+
+                                        <div style={{ marginBottom: "10px" }}>
+                                            <Thumbnail
+                                                photoUrl={matchFound.inquiryPhotoUrl}
+                                                alt={matchFound.inquiryItem}
+                                            />
+                                        </div>
+
                                         <p className="match-item-name">
-                                            {matchFound.matchItem?.inquiry_item_name || '—'}
+                                            {matchFound.inquiryItem}
                                         </p>
+
                                         <p className="match-description">
-                                            {matchFound.matchItem?.inquiry_description || '—'}
+                                            {matchFound.inquiryDesc}
                                         </p>
                                     </div>
+
                                     <div className="match-inventory-section">
                                         <p className="match-label match-label-primary">
                                             Inventory Match
                                         </p>
+
+                                        {/* Closest match image */}
+                                        <div style={{ marginBottom: "10px" }}>
+                                            <Thumbnail
+                                                photoUrl={matchFound.matchItem?.photo_url}
+                                                alt={matchFound.matchItem?.item_name}
+                                            />
+                                        </div>
+
                                         <p className="match-item-name">
                                             {matchFound.matchItem?.item_name || '—'}
                                         </p>
+
                                         <p className="match-location">
                                             Location:{' '}
                                             <span className="location-code">
@@ -382,6 +402,7 @@ const AssistantDashboard = () => {
                                             </span>
                                         </p>
                                     </div>
+
                                 </div>
 
                                 <div className="match-actions">
