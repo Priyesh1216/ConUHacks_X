@@ -45,8 +45,8 @@ const ReportFoundItem = () => {
                 location_found: e.target.location_found.value || null,
                 finder_name: e.target.finder_name.value || null,
                 status: "Unmatched",
-                photo_url: imageId,            // ✅ now not null if a photo was uploaded
-                image_keywords: imageKeywords, // ✅ optional but consistent with inquiry flow
+                photo_url: imageId,           
+                image_keywords: imageKeywords, 
             };
 
             const response = await fetch("http://localhost:8000/inventory", {

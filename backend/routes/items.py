@@ -115,7 +115,6 @@ async def add_inventory_item(item: InventoryItem):
         try:
             grid_out = await gridfs_bucket.open_download_stream(ObjectId(image_id))
 
-            # ✅ 1) try to reuse keywords already stored during /images/upload
             existing = []
             if grid_out.metadata:
                 existing = grid_out.metadata.get("keywords", []) or []
@@ -123,7 +122,6 @@ async def add_inventory_item(item: InventoryItem):
             if existing:
                 item_dict["image_keywords"] = normalize_keywords(existing)
             else:
-                # ✅ 2) fallback: generate now if metadata didn't have them
                 image_bytes = await grid_out.read()
                 keywords = await generate_image_keywords(image_bytes)
                 item_dict["image_keywords"] = normalize_keywords(keywords)

@@ -44,7 +44,6 @@ const UserPortal = () => {
             let imageId = null;
             let imageKeywords = [];
 
-            // 1️⃣ Upload image (optional)
             if (e.target.photo?.files[0]) {
                 const imageForm = new FormData();
                 imageForm.append("file", e.target.photo.files[0]);
@@ -63,7 +62,6 @@ const UserPortal = () => {
                 imageKeywords = imageData.keywords || [];
             }
 
-            // 2️⃣ Submit inquiry
             const payload = {
                 item_name: e.target.item_name.value,
                 description: e.target.description.value,
@@ -87,7 +85,6 @@ const UserPortal = () => {
                 throw new Error(errText);
             }
 
-            // ✅ response is defined here
             setSubmitted(true);
             fetchInquiries();
 
